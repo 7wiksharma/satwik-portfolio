@@ -1289,14 +1289,11 @@ function speak(text) {
 async function askAI(query) {
     addMessage('You', query);
     try {
-        const res = await fetch("https://api-inference.huggingface.co/models/facebook/blenderbot-400M-distill", {
-            method: "POST",
-            headers: { 
-                "Authorization": `Bearer ${HF_TOKEN}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ inputs: query })
-        });
+          const res = await fetch("https://api-inference.huggingface.co/models/microsoft/DialoGPT-medium", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inputs: query })
+    });
         const data = await res.json();
         const aiReply = data?.generated_text || "Hmm, I couldn't think of a reply.";
         addMessage('AI', aiReply);
@@ -1324,4 +1321,5 @@ MIC_BTN.addEventListener('click', () => {
 </script>
 
 </body>
+
 </html>
